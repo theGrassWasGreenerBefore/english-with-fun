@@ -167,7 +167,7 @@ In playlist mode (regular player and playlist):
 
 In clipslesson mode (headless player driven by React):
 - ArrowUp / ArrowDown: increase / decrease volume by 10%
-- Space: pause/resume according to the current state; on the start screen it starts the first clip (same as clicking the player area)
+- Space: pause/resume according to the current state; on the start screen it starts the first clip (same as clicking the player area); on a term screen it advances to the next entity (same as PageDown; no-op while a still-frame transition is in progress)
 - ArrowRight / PageDown: same as the next UI arrow (no-op at the sequence end or while a still-frame transition is in progress)
 - ArrowLeft / PageUp: same as the previous UI arrow (no-op at the sequence start or while a still-frame transition is in progress)
 - On the start screen, ArrowRight, PageDown, and Space are equivalent to clicking the main player area ("Let's begin!")

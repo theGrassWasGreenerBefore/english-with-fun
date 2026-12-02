@@ -3,6 +3,7 @@ import type { ChangeEvent, KeyboardEvent, PointerEvent } from "react";
 import { HeadlessPlayer } from "../../modules/videoPlayer/HeadlessPlayer";
 import type { ClipsLessonSection as ClipsLessonSectionData } from "../../types/config";
 import type { Sequence, Term, TermsData } from "../../types/terms";
+import { preloadImage } from "../../utils/preloadAssets";
 import { resolveAssetPath } from "../../utils/resolveAssetPath";
 import { slugify } from "../../utils/slugify";
 import { useSectionReveal } from "../../hooks/useSectionReveal";
@@ -85,7 +86,14 @@ function ClipsLessonSection({ section, basePath }: ClipsLessonSectionProps) {
         return response.json() as Promise<TermsData>;
       })
       .then((json) => {
-        if (!cancelled) setData(json);
+        if (cancelled) return;
+        setData(json);
+        // Term cards are revealed one at a time later in the lesson; warm their
+        // image cache up front so a card never shows an empty slot while its
+        // picture is still being fetched.
+        for (const term of json.terms) {
+          if (term.image) preloadImage(resolveAssetPath(basePath, term.image), "high");
+        }
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err.message : "Unknown error");
@@ -226,6 +234,7 @@ function ClipsLessonSection({ section, basePath }: ClipsLessonSectionProps) {
         if (event.repeat) return;
         if (current?.kind === "startEdge") handleNext();
         else if (current?.kind === "sequence") handlePauseToggle();
+        else if (current?.kind === "term" && !nextDisabled) handleNext();
         return;
       case "ArrowUp":
         event.preventDefault();

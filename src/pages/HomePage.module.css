@@ -1,39 +1,140 @@
 .homePage {
   display: flex;
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(91, 141, 239, 0.32), transparent 55%),
+    radial-gradient(circle at 82% 16%, rgba(139, 92, 196, 0.26), transparent 52%),
+    radial-gradient(circle at 50% 120%, rgba(74, 108, 170, 0.45), transparent 65%),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(155deg, #0f1620 0%, #1a2433 55%, #10151f 100%);
+}
+
+/* Faint dot grid adds texture on top of the gradient. */
+.homePage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+.homeContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 3rem 1.5rem;
-  min-height: 100vh;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1280px;
+  /* Auto margins center the content but, unlike justify-content, keep the top
+     edge reachable when the lessons list grows past the viewport height. */
+  margin: auto;
+}
+
+/* Mirrors the lesson page header: a dark panel holding the title bar. */
+.heroPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 0.5rem;
+}
+
+/* The wrapper is the title's highlight background itself: its padding matches
+   the previous bar overhang, and overflow clips the slide-in title. */
+.titleWrap {
+  --title-bg-pad: 0.4em;
+  overflow: hidden;
+  max-width: 100%;
+  padding: var(--title-bg-pad);
+  background: rgba(255, 255, 255, 0.18);
+  font-size: clamp(1.6rem, 8vw, 7rem);
 }
 
 .title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+  /* Ends fully outside the wrapper's padding box so the title starts hidden. */
+  transform: translateX(calc(-100% - var(--title-bg-pad) - 1px));
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.titleWrap.revealed .title {
+  transform: translateX(0);
+}
+
+.lessons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 30rem);
+}
+
+.lessonsTitle {
+  margin: 0;
+  font-size: 1.275rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.6);
 }
 
 .lessonList {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
   width: 100%;
-  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .lessonLink {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 1rem 1.25rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  color: #1a202c;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f8fc;
+  font-size: 1.575rem;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 1.1rem;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.lessonLink::after {
+  content: "→";
+  opacity: 0.6;
+  transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
 .lessonLink:hover {
-  background-color: #f7fafc;
-  border-color: #cbd5e0;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.lessonLink:hover::after {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.lessonLink:focus-visible {
+  outline: 2px solid #5b8def;
+  outline-offset: 2px;
 }
