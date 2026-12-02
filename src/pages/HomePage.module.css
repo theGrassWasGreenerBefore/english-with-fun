@@ -36,14 +36,16 @@
   margin: auto;
 }
 
-/* Mirrors the lesson page header: a dark panel holding the title bar. */
+/* Wraps the title bar. The panel background is fully transparent (same visual
+   result as opacity 0), so only the title's own highlight stays visible;
+   overflow clips the slide-in title to the rounded corners. */
 .heroPanel {
   display: flex;
   flex-direction: column;
   align-items: center;
   max-width: 100%;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.45);
+  background: transparent;
   border-radius: 0.5rem;
 }
 
@@ -54,7 +56,7 @@
   overflow: hidden;
   max-width: 100%;
   padding: var(--title-bg-pad);
-  background: rgba(255, 255, 255, 0.18);
+  background: #0d9488;
   font-size: clamp(1.6rem, 8vw, 7rem);
 }
 
