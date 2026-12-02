@@ -46,4 +46,13 @@ export default defineConfig({
   plugins: [react(), trailingSlashRedirect()],
   base: BASE,
   publicDir: 'public',
+  // Vite's default "localhost" can resolve to ::1 only, which the in-app
+  // browser cannot reach (it connects over IPv4). Binding to 127.0.0.1 keeps
+  // every local client able to open the dev and preview servers.
+  server: {
+    host: '127.0.0.1',
+  },
+  preview: {
+    host: '127.0.0.1',
+  },
 })

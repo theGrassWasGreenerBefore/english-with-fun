@@ -1,142 +1,194 @@
 .homePage {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   min-height: 100vh;
-  padding: 3rem 1.5rem;
-  box-sizing: border-box;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(91, 141, 239, 0.32), transparent 55%),
-    radial-gradient(circle at 82% 16%, rgba(139, 92, 196, 0.26), transparent 52%),
-    radial-gradient(circle at 50% 120%, rgba(74, 108, 170, 0.45), transparent 65%),
-    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.45) 100%),
-    linear-gradient(155deg, #0f1620 0%, #1a2433 55%, #10151f 100%);
+  padding: 2rem;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Faint dot grid adds texture on top of the gradient. */
-.homePage::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.5px);
-  background-size: 26px 26px;
-}
-
-.homeContent {
+.titleContainer {
   position: relative;
-  z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 3rem;
-  width: 100%;
-  max-width: 1280px;
-  /* Auto margins center the content but, unlike justify-content, keep the top
-     edge reachable when the lessons list grows past the viewport height. */
-  margin: auto;
-}
-
-/* Wraps the title bar. The panel background is fully transparent (same visual
-   result as opacity 0), so only the title's own highlight stays visible;
-   overflow clips the slide-in title to the rounded corners. */
-.heroPanel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 100%;
-  overflow: hidden;
-  background: transparent;
-  border-radius: 0.5rem;
-}
-
-/* The wrapper is the title's highlight background itself: its padding matches
-   the previous bar overhang, and overflow clips the slide-in title. */
-.titleWrap {
-  --title-bg-pad: 0.4em;
-  overflow: hidden;
-  max-width: 100%;
-  padding: var(--title-bg-pad);
-  background: #0d9488;
-  font-size: clamp(1.6rem, 8vw, 7rem);
-}
-
-.title {
+  justify-content: center;
+  gap: 4em;
+  flex-wrap: wrap;
   margin: 0;
-  font-size: 1em;
+  font-size: 1rem;
+}
+
+.titlePart {
+  font-family: "Segoe Script", "Marker Felt", "Snell Roundhand", "Bradley Hand", cursive;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10vw, 7rem);
   line-height: 1.1;
-  color: #fff;
-  white-space: nowrap;
-  /* Ends fully outside the wrapper's padding box so the title starts hidden. */
-  transform: translateX(calc(-100% - var(--title-bg-pad) - 1px));
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #6d28d9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: url(#marker-texture);
 }
 
-.titleWrap.revealed .title {
-  transform: translateX(0);
+.titleFun {
+  position: relative;
+  display: inline-block;
 }
 
-.lessons {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  width: min(100%, 30rem);
+.rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130%;
+  height: 130%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-.lessonsTitle {
-  margin: 0;
-  font-size: 1.275rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+.ray {
+  position: absolute;
+  background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #6d28d9 100%);
+  opacity: 0.8;
+  transform-origin: center;
+  border-radius: 2px;
+}
+
+.ray1 {
+  width: 0.08em;
+  height: 0.2em;
+  top: -0.05em;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.ray2 {
+  width: 0.08em;
+  height: 0.2em;
+  top: 5%;
+  right: -0.02em;
+  transform: rotate(45deg);
+}
+
+.ray4 {
+  width: 0.08em;
+  height: 0.2em;
+  bottom: 5%;
+  right: -0.02em;
+  transform: rotate(135deg);
+}
+
+.ray5 {
+  width: 0.08em;
+  height: 0.2em;
+  bottom: -0.05em;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.ray6 {
+  width: 0.08em;
+  height: 0.2em;
+  bottom: 5%;
+  left: -0.02em;
+  transform: rotate(225deg);
+}
+
+.ray8 {
+  width: 0.08em;
+  height: 0.2em;
+  top: 5%;
+  left: -0.02em;
+  transform: rotate(315deg);
+}
+
+.lessonsLabel {
+  margin: 8rem 0 2rem;
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: #9ca3af;
   text-transform: uppercase;
-  color: rgba(226, 232, 240, 0.6);
 }
 
-.lessonList {
+.lessonsContainer {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  max-width: 500px;
 }
 
-.lessonLink {
+.lessonBtn {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 0.6rem;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f5f8fc;
-  font-size: 1.575rem;
-  font-weight: 600;
+  padding: 1.25rem 1.5rem;
+  border: 2.5px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #6d28d9 100%) border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
   text-decoration: none;
-  backdrop-filter: blur(6px);
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  filter: url(#hand-drawn-border);
 }
 
-.lessonLink::after {
-  content: "→";
-  opacity: 0.6;
-  transition: transform 0.18s ease, opacity 0.18s ease;
+.lessonBtn:hover {
+  background:
+    linear-gradient(#f9fafb, #f9fafb) padding-box,
+    linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #6d28d9 100%) border-box;
+  transform: translate(-1px, -1px);
 }
 
-.lessonLink:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: translateY(-1px);
+.lessonBtn:focus-visible {
+  outline: 2px solid #4c1d95;
+  outline-offset: 3px;
 }
 
-.lessonLink:hover::after {
-  opacity: 1;
-  transform: translateX(3px);
+.btnText {
+  background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #6d28d9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.lessonLink:focus-visible {
-  outline: 2px solid #5b8def;
-  outline-offset: 2px;
+.arrow {
+  display: inline-block;
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+.arrow svg {
+  display: block;
+  width: 2em;
+  height: 1.2em;
+}
+
+.arrow path {
+  fill: none;
+  stroke: url(#arrow-gradient);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#marker-texture);
+  transition: transform 0.2s ease;
+}
+
+.lessonBtn:hover .arrow svg {
+  transform: translateX(4px);
+}
+
+.svgFilters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
