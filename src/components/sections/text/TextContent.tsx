@@ -1,6 +1,7 @@
 import type { TextContentSection } from "../../../types/config";
 import { resolveAssetPath } from "../../../utils/resolveAssetPath";
 import { slugify } from "../../../utils/slugify";
+import RichText from "../../RichText";
 import SectionLayout from "../SectionLayout";
 import styles from "../Section.module.css";
 
@@ -34,7 +35,9 @@ function TextContent({ section, basePath }: TextContentProps) {
       image={image}
       fontSize={section.fontSize}
     >
-      <div className={styles.sectionText} dangerouslySetInnerHTML={{ __html: section.text }} />
+      <div className={styles.sectionText}>
+        <RichText html={section.text} />
+      </div>
     </SectionLayout>
   );
 }

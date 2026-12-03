@@ -1,8 +1,8 @@
 [
   {
     "type": "header",
-    "title": "Speaking club",
-    "subtitle": "English with movies",
+    "title": "English with Fun",
+    "subtitle": "Learning with movies",
     "background": "../common/img/header_background.jpg"
   },
   {
@@ -95,7 +95,7 @@
       "Eventually, start listening to those movies in the background instead of music.",
       "Repeat new terms or phrases you've just learned out loud.",
       "Choose content that's personally relevant to you.",
-      "Go back to movies you already know with translation — you'll make a lot of discoveries along with learning the language."
+      "Go back to movies you already know with translation — you'll make a lot of discoveries along with learning the language.<br />We'll cover this topic in more detail in [Lesson 2|/english-with-fun/lesson/lesson_2]."
     ]
   },
   {

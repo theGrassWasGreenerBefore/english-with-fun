@@ -81,11 +81,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Safeguard for narrow or short viewports: keep the title on one line
+     (100vw minus the panel's horizontal padding, divided by the title's
+     one-line width ratio) and keep both text blocks inside the viewport
+     height (100vh minus the vertical padding, divided by the combined line
+     heights and margins). On regular screens 7em/5em win and nothing changes. */
+  --header-title-size: min(
+    7em,
+    calc((100vw - 6rem) / 8),
+    calc((100vh - 5rem) / 3)
+  );
+  --header-title-size: min(
+    7em,
+    calc((100vw - 6rem) / 8),
+    calc((100dvh - 5rem) / 3)
+  );
 }
 
 .headerTitleWrap {
   position: relative;
-  font-size: 7em;
+  font-size: var(--header-title-size);
   --title-bg-pad: 0.4em;
   /* The title bar reaches one pad below its text and the subtitle bar one pad
      above its own (see the subtitle's margin-top), so these margins make the
@@ -120,7 +135,7 @@
 
 .headerSubtitleWrap {
   position: relative;
-  font-size: 5em;
+  font-size: calc(var(--header-title-size) * 5 / 7);
   --title-bg-pad: 0.4em;
   margin-top: var(--title-bg-pad);
 }

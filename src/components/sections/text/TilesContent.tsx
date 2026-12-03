@@ -1,6 +1,7 @@
 import type { TilesSection } from "../../../types/config";
 import { resolveAssetPath } from "../../../utils/resolveAssetPath";
 import { slugify } from "../../../utils/slugify";
+import RichText from "../../RichText";
 import SectionLayout from "../SectionLayout";
 import styles from "../Section.module.css";
 
@@ -36,7 +37,9 @@ function TilesContent({ section, basePath }: TilesContentProps) {
           tile === null ? (
             <div key={`placeholder-${index}`} className={`${styles.tile} ${styles.tilePlaceholder}`} aria-hidden="true" />
           ) : (
-            <div key={index} className={styles.tile} dangerouslySetInnerHTML={{ __html: tile }} />
+            <div key={index} className={styles.tile}>
+              <RichText html={tile} />
+            </div>
           ),
         )}
       </div>

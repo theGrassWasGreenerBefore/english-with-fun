@@ -1,6 +1,7 @@
 import type { NumberPointsSection } from "../../../types/config";
 import { resolveAssetPath } from "../../../utils/resolveAssetPath";
 import { slugify } from "../../../utils/slugify";
+import RichText from "../../RichText";
 import SectionLayout from "../SectionLayout";
 import styles from "../Section.module.css";
 
@@ -30,7 +31,9 @@ function NumberPointsContent({ section, basePath }: NumberPointsContentProps) {
       {section.subTitle && <p className={styles.subTitle}>{section.subTitle}</p>}
       <ol className={styles.numberList}>
         {section.numberPoints.map((point, index) => (
-          <li key={index} dangerouslySetInnerHTML={{ __html: point }} />
+          <li key={index}>
+            <RichText html={point} />
+          </li>
         ))}
       </ol>
     </SectionLayout>
