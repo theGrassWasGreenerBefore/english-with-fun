@@ -57,8 +57,18 @@
     ]
   },
   {
+    "type": "text",
+    "contentType": "bulletPoints",
+    "title": "Some of these require an explanation",
+    "bulletPoints": [
+      "In <b>Gone Girl</b>, the protagonist is confused about the circumstances of his wife's disappearance. Earlier, he'd found envelopes marked <b>Clue #</b> that she'd planted some time before — a traditional anniversary <i>treasure hunt</i>.<br />So telling their cat he envies its blissful ignorance (using these particular words) makes him remember the envelopes and start piecing things together — leading to a major plot twist.",
+      "We all know that corny joke that sums up the far-fetched date scene in <b>Pulp Fiction</b>. The only difference is that the original at least builds to a joke climax.",
+      "In The Mask, Stanley's invincible alter ego — which he turns into after wearing the mask — had already been gone for about 30 minutes since the magical mask was stolen."
+    ]
+  },
+  {
     "type": "clipslesson",
-    "title": "Cultural references",
+    "title": "Cultural references and ambiguity",
     "clipslesson": {
       "sourceVideo": "./video/friends.mp4",
       "terms": "./terms.json"
@@ -74,7 +84,7 @@
         "src": "./video/tbbt_present.mp4"
       },
       {
-        "title": "CAPITALS",
+        "title": "CAPITALS & PRONUNCIATION",
         "subtitle": "Product vs. Nationality",
         "src": "./video/tbbt_polish.mp4"
       }

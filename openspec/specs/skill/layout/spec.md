@@ -196,7 +196,7 @@ When a module (video player or minigame) does not yet exist, the section renders
 - **THEN** a square placeholder canvas appears in the minigame section
 
 ### Requirement: Media assets (video, audio, images) are preloaded in background
-Upon lesson page load, React SHALL begin background preloading of all media assets referenced in the config (video files, audio files, images). Preloading occurs immediately and runs in parallel; it does NOT block page rendering or section display. Visual media appears with scroll-triggered animations as the user scrolls to it, but the underlying asset is already cached.
+Upon lesson page load, React SHALL begin background preloading of all media assets it can discover from the lesson data: images and videos referenced in config.json, clipslesson term images referenced in terms.json, and minigame texture/audio referenced in gameConfig.json. Preloading occurs immediately and runs in parallel; it does NOT block page rendering or section display. Visual media appears with scroll-triggered animations as the user scrolls to it, but the underlying asset is already cached.
 
 #### Scenario: Video preload
 - **WHEN** a lesson loads and config references ./video/episode.mp4 in a playlist section far below the fold
@@ -205,6 +205,10 @@ Upon lesson page load, React SHALL begin background preloading of all media asse
 #### Scenario: Image preload
 - **WHEN** config.json has section images with src paths
 - **THEN** all images start preloading on page load; they display with scroll-triggered animation when visible
+
+#### Scenario: Term image preload
+- **WHEN** terms.json references ./img/terms/futon.jpg for a term card
+- **THEN** the image starts preloading on lesson load; when the term card is opened, its image is already cached
 
 #### Scenario: Audio preload
 - **WHEN** a minigame or clipslesson section references audio in config (e.g., coin flip sound)

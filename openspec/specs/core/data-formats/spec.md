@@ -32,6 +32,25 @@ Each section object SHALL support optional common fields:
 - **WHEN** a section has `image: "./img/hero.png"` and `imageOrientation: "left"`
 - **THEN** React places the image on the left and content on the right
 
+### Requirement: HTML text fields support inline link tokens
+HTML text values rendered as rich text (section text, bullet/number points, tiles, and clipslesson boundary titles) MAY contain inline link tokens of the form `[label|url]`. The HTML markup structure (bold, italic, line breaks) SHALL be preserved.
+- An `http://` or `https://` token SHALL render as a standard `<a>` element opened in a new tab.
+- A token whose url starts with `/` SHALL render as a react-router `Link` navigating in the current tab. Link urls MAY include the public base path (e.g. `/english-with-fun/lesson/lesson_2`); the parser strips the router basename before navigating.
+- Any other token SHALL render as literal text.
+- Asset paths in JSON remain relative; only link targets may be absolute app paths.
+
+#### Scenario: External link token
+- **WHEN** a text field contains `[Docs|https://example.com]`
+- **THEN** React renders an anchor to https://example.com with target="_blank" and rel="noopener noreferrer"
+
+#### Scenario: Internal link token
+- **WHEN** a text field contains `[Lesson 2|/english-with-fun/lesson/lesson_2]`
+- **THEN** React renders a Link labelled "Lesson 2" with href `/english-with-fun/lesson/lesson_2` that navigates without a full page reload
+
+#### Scenario: Unrecognized link target
+- **WHEN** a token's url neither starts with http(s) nor `/`
+- **THEN** the token is rendered as plain text
+
 ### Requirement: config.json playlist section maps to video paths
 A section with type="playlist" has a `playlist` array. Each item has a `src` field (relative path to a video file) and metadata (title, subtitle, etc.). The video player reads these paths and switches videos on user interaction.
 
