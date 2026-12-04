@@ -65,9 +65,11 @@ A section with type="dialogues" has a `lines` field pointing to script.txt. Dial
 - **THEN** React finds the character with id="peter" in the Characters section, applies their color and name, and renders the dialogue line
 
 ### Requirement: terms.json defines sequences and vocabulary
-terms.json has two arrays:
+terms.json has two arrays and optional clipslesson screen labels:
 - `sequences[]`: timecode ranges (start, end) with unique id
 - `terms[]`: vocabulary cards with sequenceId reference, stillframe timecode, optional image, title, definition
+- `beginTitle` (optional): HTML label for the clipslesson start screen; defaults to "Let's begin!"
+- `endTitle` (optional): HTML label for the clipslesson end screen; defaults to "Out of a single scene."
 
 Multiple terms can reference the same sequence.
 
@@ -78,6 +80,10 @@ Multiple terms can reference the same sequence.
 #### Scenario: Stillframe timing
 - **WHEN** a user selects a term
 - **THEN** React sends stillframe timecode to the video player; the player pauses and seeks to show that frame
+
+#### Scenario: Custom boundary screen labels
+- **WHEN** terms.json contains `beginTitle` or `endTitle`
+- **THEN** the clipslesson start/end screen renders that HTML instead of the built-in default text
 
 ### Requirement: gameConfig.json defines minigame parameters
 Each game has a gameConfig.json specifying:

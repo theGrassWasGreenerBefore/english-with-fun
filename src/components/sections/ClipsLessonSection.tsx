@@ -7,6 +7,7 @@ import { preloadImage } from "../../utils/preloadAssets";
 import { resolveAssetPath } from "../../utils/resolveAssetPath";
 import { slugify } from "../../utils/slugify";
 import { useSectionReveal } from "../../hooks/useSectionReveal";
+import RichText from "../RichText";
 import styles from "./Section.module.css";
 import SectionTitle from "./SectionTitle";
 
@@ -19,6 +20,11 @@ const ICON_FULLSCREEN =
 
 const DEFAULT_VOLUME = 75;
 const VOLUME_STEP = 10;
+
+// Fallbacks for the clipslesson boundary screens when terms.json has no
+// beginTitle/endTitle fields.
+const DEFAULT_BEGIN_TITLE = "Let's begin!";
+const DEFAULT_END_TITLE = "Out of a single scene.";
 
 type Entity =
   | { readonly kind: "startEdge" }
@@ -364,11 +370,13 @@ function ClipsLessonSection({ section, basePath }: ClipsLessonSectionProps) {
               )}
               {current?.kind === "startEdge" && (
                 <div className={styles.clipslessonEdgeSlide}>
-                  Let&apos;s begin!
+                  <RichText html={data.beginTitle ?? DEFAULT_BEGIN_TITLE} />
                 </div>
               )}
               {current?.kind === "endEdge" && (
-                <div className={styles.clipslessonEdgeSlide}>Out of a single scene.</div>
+                <div className={styles.clipslessonEdgeSlide}>
+                  <RichText html={data.endTitle ?? DEFAULT_END_TITLE} />
+                </div>
               )}
             </div>
           </div>

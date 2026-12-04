@@ -18,6 +18,10 @@ export interface Term {
 export interface TermsData {
   readonly sequences: readonly Sequence[];
   readonly terms: readonly Term[];
+  // Optional HTML labels for the clipslesson start/end screens.
+  // When omitted, the player falls back to its built-in default texts.
+  readonly beginTitle?: string;
+  readonly endTitle?: string;
 }
 
 // Vanilla player API commands invoked by the React layer (headless mode).
