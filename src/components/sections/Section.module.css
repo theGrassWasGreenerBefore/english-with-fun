@@ -74,13 +74,17 @@
 }
 
 .headerOverlay {
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   padding: 2.5rem 3rem;
-  border-radius: 0.5rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   /* Safeguard for narrow or short viewports: keep the title on one line
      (100vw minus the panel's horizontal padding, divided by the title's
      one-line width ratio) and keep both text blocks inside the viewport
