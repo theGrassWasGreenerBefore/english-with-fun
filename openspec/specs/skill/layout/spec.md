@@ -232,3 +232,14 @@ Every lesson page has a simple way to navigate back to the list.
 #### Scenario: User navigates to the lessons list
 - **WHEN** a user clicks the link
 - **THEN** a user navigates to the main page with the list of lessons
+
+### Requirement: Lesson page has a fixed section navigation under the back link
+A lesson page SHALL render a fixed vertical list of bar links under the back link, separated by a gap equal to the back link's top/left offset. Each bar represents one rendered section heading (the header and every titled section except dialogues) and uses the section heading color; the active bar (the last heading above the upper third of the viewport) uses the video player slider color #5b8def. Bars start at half of the navigation width and grow to the right.
+
+#### Scenario: Hover expands bars
+- **WHEN** the user hovers a bar
+- **THEN** that bar doubles in width, its direct neighbors grow by 1.5x, and a tooltip with the heading title appears
+
+#### Scenario: Click scrolls to the heading
+- **WHEN** the user clicks a bar
+- **THEN** the page scrolls smoothly to the corresponding heading and that bar becomes active

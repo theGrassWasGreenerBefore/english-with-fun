@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router";
 import BackLink from "../components/BackLink";
 import ScrollProgressBar from "../components/ScrollProgressBar";
+import SectionNav from "../components/SectionNav";
 import SectionRenderer from "../components/SectionRenderer";
 import type { CoinGameConfig } from "../types/coinGame";
 import type { LessonConfig } from "../types/config";
 import { collectAssetPaths } from "../utils/collectAssetPaths";
+import { collectSectionHeadings } from "../utils/collectSectionHeadings";
 import { findCharacterTiles } from "../utils/findCharacterTiles";
 import { preloadAssets, preloadAudio, preloadImage } from "../utils/preloadAssets";
 import { resolveAssetPath } from "../utils/resolveAssetPath";
@@ -102,6 +104,8 @@ function LessonContent({
     document.title = `${title} | English with Fun`;
   }, [config]);
 
+  const headings = useMemo(() => collectSectionHeadings(config), [config]);
+
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
@@ -125,7 +129,9 @@ function LessonContent({
         ))}
         <p className={styles.closingMessage}>That&apos;s all, folks!</p>
       </main>
-      <BackLink />
+      <BackLink>
+        <SectionNav headings={headings} />
+      </BackLink>
     </>
   );
 }

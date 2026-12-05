@@ -1,7 +1,18 @@
+.container {
+  position: fixed;
+  left: 10px;
+  top: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Matches the link's offset from the top-left corner. */
+  gap: 10px;
+}
 
 .lessonLink {
   display: block;
-  padding: 0.6rem 1.1rem 0.8rem ;
+  padding: 0.6rem 1.1rem 0.8rem;
   border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   color: #1e3a8a;
@@ -11,7 +22,19 @@
   font-size: 1.5rem;
   font-weight: 900;
   transition: background-color 0.15s ease, border-color 0.15s ease;
-  position: fixed;
-  left: 10px;
-  top: 10px;
+}
+
+/* The block keeps its size; only the glyph pops toward the viewer.
+   The « ink sits below the line-box center, so scale around its visual middle
+   (62.5% of the line box) to keep the glyph centered while it grows. */
+.backGlyph {
+  display: inline-block;
+  transform: scale(1);
+  transform-origin: center 62.5%;
+  transition: transform 0.15s ease;
+  will-change: transform;
+}
+
+.lessonLink:hover .backGlyph {
+  transform: scale(2);
 }
