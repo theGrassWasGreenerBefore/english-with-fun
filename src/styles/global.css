@@ -20,3 +20,10 @@ body {
 img {
   max-width: 100%;
 }
+
+/* Phone layout: leave room for the fixed back link when jumping to a heading. */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}

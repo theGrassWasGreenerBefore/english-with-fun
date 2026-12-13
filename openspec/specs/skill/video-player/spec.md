@@ -188,6 +188,21 @@ In clipslesson mode (headless player driven by React):
 - **WHEN** clipslesson is on the start screen and the user presses Space
 - **THEN** the first clip starts playing
 
+### Requirement: Clipslesson supports horizontal swipe navigation
+In clipslesson mode, horizontal touch swipes over the player area SHALL navigate between entities with the same guards as the arrow shortcuts: a swipe left triggers the next action (same as ArrowRight) and a swipe right triggers the previous action (same as ArrowLeft). A horizontal swipe SHALL NOT also trigger the player area's click action, while vertical gestures remain available for page scrolling.
+
+#### Scenario: Swipe left
+- **WHEN** the user swipes left on the clipslesson player area
+- **THEN** the next entity is entered (same as ArrowRight), unless next navigation is disabled
+
+#### Scenario: Swipe right
+- **WHEN** the user swipes right on the clipslesson player area
+- **THEN** the previous entity is entered (same as ArrowLeft), unless previous navigation is disabled
+
+#### Scenario: Tap is unaffected
+- **WHEN** the user taps the player area without a horizontal swipe
+- **THEN** the usual click action still runs
+
 ### Requirement: No React imports; no terms.json logic
 The player does NOT import React. It does NOT read or understand terms.json. It does NOT compute active sequences or terms. It is purely a media playback engine with API and events.
 

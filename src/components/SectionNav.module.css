@@ -77,3 +77,10 @@
   opacity: 1;
   visibility: visible;
 }
+
+/* The fixed bar rail overlaps page content on narrow screens. */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+}

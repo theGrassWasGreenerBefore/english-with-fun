@@ -21,6 +21,11 @@ const ICON_FULLSCREEN =
 const DEFAULT_VOLUME = 75;
 const VOLUME_STEP = 10;
 
+// Horizontal swipe navigation on touch devices.
+const SWIPE_MIN_DISTANCE = 50;
+const SWIPE_DIRECTION_RATIO = 1.5;
+const SWIPE_CLICK_SUPPRESS_MS = 400;
+
 // Fallbacks for the clipslesson boundary screens when terms.json has no
 // beginTitle/endTitle fields.
 const DEFAULT_BEGIN_TITLE = "Let's begin!";
@@ -74,6 +79,8 @@ function ClipsLessonSection({ section, basePath }: ClipsLessonSectionProps) {
   const playerRef = useRef<HeadlessPlayer | null>(null);
   const entitiesRef = useRef<readonly Entity[]>([]);
   const entityIndexRef = useRef(0);
+  const swipeStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const suppressClickRef = useRef(false);
 
   useEffect(() => {
     entityIndexRef.current = entityIndex;
@@ -221,6 +228,60 @@ function ClipsLessonSection({ section, basePath }: ClipsLessonSectionProps) {
     event.currentTarget.focus();
   }
 
+  // Touch swipe: left = next (ArrowRight), right = previous (ArrowLeft).
+  // Vertical movement is left to the browser so the page still scrolls.
+  function handleContentPointerDown(event: PointerEvent<HTMLDivElement>): void {
+    if (event.pointerType === "mouse" || !event.isPrimary) return;
+    swipeStartRef.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+    suppressClickRef.current = false;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is best-effort (e.g. synthetic events); the gesture
+      // still works while the pointer stays inside the player area.
+    }
+  }
+
+  function handleContentPointerUp(event: PointerEvent<HTMLDivElement>): void {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (
+      Math.abs(deltaX) < SWIPE_MIN_DISTANCE ||
+      Math.abs(deltaX) <= Math.abs(deltaY) * SWIPE_DIRECTION_RATIO
+    ) {
+      return;
+    }
+
+    const swipedNext = deltaX < 0;
+    if (swipedNext ? nextDisabled : prevDisabled) return;
+
+    // The touch sequence may still produce a click; it must not run the
+    // player area's click action on top of the swipe navigation.
+    suppressClickRef.current = true;
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+    }, SWIPE_CLICK_SUPPRESS_MS);
+
+    if (swipedNext) handleNext();
+    else handlePrev();
+  }
+
+  function handleContentPointerCancel(): void {
+    swipeStartRef.current = null;
+  }
+
+  function handleContentClick(): void {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    if (clickable) handleNext();
+  }
+
   // Keyboard shortcuts are active while focus is anywhere inside the player.
   // Arrows on a focused range input are left to the native slider behavior,
   // and Space/Enter on a focused button are left to its native activation.
@@ -338,7 +399,10 @@ function ClipsLessonSection({ section, basePath }: ClipsLessonSectionProps) {
 
             <div
               className={`${styles.clipslessonContent} ${clickable ? styles.clipslessonContentClickable : ""}`}
-              onClick={clickable ? handleNext : undefined}
+              onClick={handleContentClick}
+              onPointerDown={handleContentPointerDown}
+              onPointerUp={handleContentPointerUp}
+              onPointerCancel={handleContentPointerCancel}
             >
               <div
                 ref={mountRef}
