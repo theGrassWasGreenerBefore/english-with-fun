@@ -7,8 +7,7 @@
 }
 
 .sectionInner {
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .sectionTitleWrap {
@@ -613,6 +612,15 @@
 
 .clipslessonEdgeSlideClickable:active {
   background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Desktop: fixed content column, centered. */
+@media (min-width: 769px) {
+  .sectionInner {
+    width: 1280px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
 }
 
 /* Mobile layout: stack media above text, shrink typography, and compact the
