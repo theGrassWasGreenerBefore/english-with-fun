@@ -17,7 +17,7 @@
   {
     "type": "text",
     "imageOrientation": "right",
-    "image": "../common/img/zoom_name.png",
+    "image": "../common/img/zoom_name.jpg",
     "title": "A reminder",
     "contentType": "text",
     "text": "Please change use your actual <strong>first name</strong> in the settings. This will help us identify the most active participant."
@@ -182,7 +182,7 @@
   {
     "type": "text",
     "imageOrientation": "right",
-    "image": "../common/img/zoom_avas.jpg",
+    "image": "../common/img/zoom_avatars.jpg",
     "contentType": "bulletPoints",
     "title": "Acting class!",
     "subTitle": "Answer the questions in BreakOut Rooms (BORs):",
